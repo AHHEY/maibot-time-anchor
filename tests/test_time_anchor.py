@@ -434,8 +434,10 @@ class TestAsyncPluginIntegration(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(await self.plugin._ensure_store().get_active_anchor("global"))
 
     async def test_hybrid_llm_extraction_clamps_underestimated_duration(self) -> None:
+        captured_args: list[dict[str, Any]] = []
+
         async def fake_llm(args: dict[str, Any]) -> dict[str, Any]:
-            del args
+            captured_args.append(dict(args))
             return {
                 "success": True,
                 "response": json.dumps(
@@ -459,12 +461,25 @@ class TestAsyncPluginIntegration(unittest.IsolatedAsyncioTestCase):
             None,
             specs,
             self.plugin.ctx.llm.generate,
+            max_tokens=0,
             now_ts=time.time(),
         )
         self.assertIsNotNone(dec)
         assert dec is not None
         self.assertEqual(dec.activity, "做饭")
         self.assertGreaterEqual(dec.min_minutes, 8)
+        self.assertNotIn("max_tokens", captured_args[-1])
+
+        dec2 = await llm_extract(
+            "刚淘好米准备煮饭",
+            None,
+            specs,
+            self.plugin.ctx.llm.generate,
+            max_tokens=1024,
+            now_ts=time.time(),
+        )
+        self.assertIsNotNone(dec2)
+        self.assertEqual(captured_args[-1].get("max_tokens"), 1024)
 
 
 if __name__ == "__main__":

@@ -581,6 +581,7 @@ class TimeAnchorPlugin(MaiBotPlugin):
                 task_name=cfg.extraction.llm_task_name,
                 model_name=cfg.extraction.llm_model_name,
                 timeout_seconds=cfg.extraction.llm_timeout_seconds,
+                max_tokens=cfg.extraction.llm_max_tokens,
                 now_ts=ts,
                 logger=self.ctx.logger,
             )

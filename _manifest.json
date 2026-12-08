@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "id": "local.time-anchor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "name": "时间锚点",
   "description": "在麦麦思考与回复前注入精确的时间流逝（Δt）与正在进行的细粒度行为锚点，避免出现 1 分钟做完饭、1 分钟吃完饭的剧情快进；不改写系统提示词，保护 KV Cache 并与私聊拟人化、麦生活、麦麦身体无缝共存。",
   "author": {

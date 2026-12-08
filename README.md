@@ -91,7 +91,8 @@
 | `extract_mode` | `"hybrid"` | `hybrid`（本地预筛 + 异步 `fast_model`，失败降级规则）/ `rule`（纯规则 0 Token）/ `off`（仅时间差） |
 | `llm_task_name` | `"fast_model"` | `hybrid` 模式使用的宿主模型任务槽位 |
 | `llm_model_name` | `""` | 指定模型名（留空按任务槽位自动选择） |
-| `llm_timeout_seconds` | `12` | 异步提取超时时间（秒） |
+| `llm_timeout_seconds` | `25` | 异步提取超时时间（秒） |
+| `llm_max_tokens` | `0` | 异步提取最大输出 Token 数（`0` 表示跟随宿主模型配置，兼容带思考链的推理模型） |
 | `outbound_debounce_seconds` | `4.0` | 拆句合并防抖窗口（秒） |
 | `min_text_length` | `4` | 参与预筛的最短回复字数 |
 | `custom_activities_json` | `""` | 自定义活动耗时覆盖 JSON，例如 `{"画画": {"min": 20, "expected": 45, "max": 120, "next": ""}}` |

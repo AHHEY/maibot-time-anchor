@@ -453,7 +453,8 @@ async def llm_extract(
     *,
     task_name: str = "fast_model",
     model_name: str = "",
-    timeout_seconds: int = 12,
+    timeout_seconds: int = 25,
+    max_tokens: int = 0,
     now_ts: float | None = None,
     logger: logging.Logger | None = None,
 ) -> ExtractionDecision | None:
@@ -464,9 +465,10 @@ async def llm_extract(
         kwargs: dict[str, Any] = {
             "prompt": prompt,
             "temperature": 0.1,
-            "max_tokens": 220,
             "timeout_ms": int(timeout_seconds * 1000),
         }
+        if max_tokens > 0:
+            kwargs["max_tokens"] = int(max_tokens)
         if model_name.strip():
             kwargs["model_name"] = model_name.strip()
         elif task_name.strip():

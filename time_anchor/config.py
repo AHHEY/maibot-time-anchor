@@ -75,10 +75,16 @@ class ExtractionSectionConfig(PluginConfigBase):
         description="hybrid 模式指定具体模型名（留空则按任务槽位自动选择）",
     )
     llm_timeout_seconds: int = Field(
-        default=12,
+        default=25,
         ge=3,
-        le=60,
+        le=120,
         description="异步提取模型调用超时时间（秒）",
+    )
+    llm_max_tokens: int = Field(
+        default=0,
+        ge=0,
+        le=16384,
+        description="异步提取最大输出 Token 数（0 = 跟随宿主模型配置，推荐用于带思考链的推理模型）",
     )
     outbound_debounce_seconds: float = Field(
         default=4.0,
