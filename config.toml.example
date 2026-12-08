@@ -1,0 +1,27 @@
+[plugin]
+enabled = true
+config_version = "1.0.0"
+debug = false
+
+[scope]
+# private_only | all | group_only
+chat_scope = "private_only"
+allowed_group_ids = []
+# global | per_session
+anchor_scope = "global"
+
+[injection]
+inject_planner = true
+inject_replyer = true
+inject_delta_without_anchor = true
+short_interval_warn_seconds = 300
+
+[extraction]
+# hybrid | rule | off
+extract_mode = "hybrid"
+llm_task_name = "fast_model"
+llm_model_name = ""
+llm_timeout_seconds = 12
+outbound_debounce_seconds = 4.0
+min_text_length = 4
+custom_activities_json = ""

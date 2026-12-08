@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local runtime config & backups
+config.toml
+config_back/
+data/
+logs/
+*.db
+*.db-journal
+*.log
